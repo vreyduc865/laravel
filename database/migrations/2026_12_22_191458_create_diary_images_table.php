@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('diary_images', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('diary_entry_id')
+                ->constrained('diary_entries')
+                ->cascadeOnDelete();
+
+            $table->string('image_path');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('diary_images');
