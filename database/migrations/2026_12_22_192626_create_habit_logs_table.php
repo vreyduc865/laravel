@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('habit_logs', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('habit_id')
+                ->unique()
+                ->constrained('habits')
+                ->cascadeOnDelete();
+
+            $table->text('notes')->nullable();
+            $table->date('dates');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('habit_logs');
