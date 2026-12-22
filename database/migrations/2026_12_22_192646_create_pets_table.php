@@ -13,7 +13,7 @@ return new class extends Migration
 
             $table->foreignId('user_id')
                 ->unique()
-                ->constrained('users')
+                ->constrained('usuarios')
                 ->cascadeOnDelete();
 
             $table->string('name');
